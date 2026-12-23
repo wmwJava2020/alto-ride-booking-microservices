@@ -1,0 +1,98 @@
+{
+  "info": {
+    "name": "Alto Multi-Module APIs",
+    "_postman_id": "4d9050b0-9d4d-4ed7-90a2-6a0e6b5c23a1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Gateway health",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/actuator/health"
+      }
+    },
+    {
+      "name": "Create Rider",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/api/riders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Ava\",\n  \"lastName\": \"Morgan\",\n  \"email\": \"ava@example.com\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Calculate Fare",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/api/rides/pricing/calculate",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"totalRate\": 100.00,\n  \"ridePeriod\": \"MIDDAY\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create Booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/api/bookings",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"riderId\": 1,\n  \"pickupLocation\": \"Dallas Love Field\",\n  \"dropoffLocation\": \"Downtown Dallas\",\n  \"pickupTime\": \"2027-01-15T10:00:00\",\n  \"dropoffTime\": \"2027-01-15T10:35:00\",\n  \"baseFare\": 100.00,\n  \"ridePeriod\": \"MIDDAY\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Booking",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/bookings/1"
+      }
+    },
+    {
+      "name": "Create Payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/api/payments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookingId\": 1,\n  \"riderId\": 1,\n  \"amount\": 150.00,\n  \"currency\": \"USD\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Payment By Booking",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/payments/booking/1"
+      }
+    }
+  ]
+}
